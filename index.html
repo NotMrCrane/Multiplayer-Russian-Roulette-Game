@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplayer Russian Roulette</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+
+<body>
+
+    <!-- Player Setup -->
+    <div id="start-screen">
+        <h1>Multiplayer Russian Roulette</h1>
+        <form id="player-setup">
+            <label for="num-players">Number of Players (2-4):</label>
+            <input type="number" id="num-players" min="2" max="4" required>
+
+            <div id="player-inputs"></div>
+
+            <button type="submit">Start Game</button>
+        </form>
+    </div>
+    <img class="background" src="images/back.jpg">
+
+    <!-- Game Screen -->
+    <div id="game-screen" style="display: none;">
+        <div id = "top">
+            <br>
+            <h2 id="turn-display"></h2>
+            <br>
+            <p>Click the gun when it's your turn...</p>
+        </div>
+
+        <button id="trigger">
+            <img src="images/gun.png" alt="Gun" id="gun-image">
+        </button>
+        
+        <div id = "mid">
+            <br>
+            <p id="result"></p>
+            <br>
+            <p>Players Alive: <span id="players-left"></span></p>
+            <br>
+        </div>
+
+        <div id = "menu">
+            <button id="play-again">Play Again</button>
+            <button id="help">Help</button>
+            <div id="help-text" style="display: none;">
+                <p>Each player takes turns pulling the gun's trigger. If a player hits the bullet, they are eliminated. Last
+                    player standing wins!</p>
+            </div>
+        </div>
+
+        <div id = "score-board"></div>
+    </div>
+    <audio id="gunshot-sound">
+        <source src="sounds/bang.m4a" type="audio/mpeg">
+    </audio>
+
+    <audio id="empty-click-sound">
+        <source src="sounds/empty_gun.mp3" type="audio/mpeg">
+    </audio>
+    <script src="js/script.js" defer></script>
+    
+</body>
+
+</html>
